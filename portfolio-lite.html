@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaimin Trapasiya — Mechatronik Ingenieur</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #fff;
+    color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0; z-index: 200;
+    height: 50px;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e8e8ed;
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    gap: 32px;
+  }
+  .nav-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d1d1f;
+    letter-spacing: -0.02em;
+    margin-right: auto;
+  }
+  nav a.nav-link {
+    font-size: 13px;
+    font-weight: 400;
+    color: #6e6e73;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  nav a.nav-link:hover { color: #1d1d1f; }
+
+  /* Language toggle */
+  .lang-toggle {
+    display: flex;
+    background: #f5f5f7;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+    margin-left: 8px;
+  }
+  .lang-btn {
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    background: transparent;
+    color: #6e6e73;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .lang-btn.active {
+    background: #fff;
+    color: #1d1d1f;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  }
+
+  /* LAYOUT — two column main */
+  .page {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto;
+    min-height: calc(100vh - 50px);
+    margin-top: 50px;
+  }
+
+  /* LEFT SIDEBAR */
+  .sidebar {
+    padding: 40px 28px;
+    border-right: 1px solid #e8e8ed;
+    position: sticky;
+    top: 50px;
+    height: calc(100vh - 50px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .profile-block {}
+  .profile-initials {
+    width: 56px; height: 56px;
+    background: #1d1d1f;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .profile-name {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #1d1d1f;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .profile-role {
+    font-size: 13px;
+    color: #6e6e73;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .profile-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 4px 10px;
+    background: #e8f5e9;
+    border-radius: 980px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #2e7d32;
+  }
+  .profile-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #43a047;
+    border-radius: 50%;
+  }
+
+  .sidebar-section {}
+  .sidebar-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #aeaeb2;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+  .contact-item {
+    display: block;
+    font-size: 13px;
+    color: #515154;
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color 0.15s;
+    line-height: 1.4;
+  }
+  .contact-item:hover { color: #0071e3; }
+
+  .lang-chips { display: flex; flex-direction: column; gap: 6px; }
+  .lang-row { display: flex; justify-content: space-between; align-items: center; }
+  .lang-name { font-size: 13px; color: #1d1d1f; font-weight: 500; }
+  .lang-level { font-size: 12px; color: #6e6e73; }
+
+  /* RIGHT CONTENT */
+  .content {
+    padding: 40px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid #e8e8ed;
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6e6e73;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: -1px;
+    letter-spacing: -0.01em;
+  }
+  .tab-btn:hover { color: #1d1d1f; }
+  .tab-btn.active { color: #1d1d1f; border-bottom-color: #1d1d1f; }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-card {
+    padding: 22px 0;
+    border-bottom: 1px solid #f5f5f7;
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 24px;
+  }
+  .exp-card:first-child { padding-top: 0; }
+  .exp-meta {}
+  .exp-period { font-size: 12px; color: #aeaeb2; font-weight: 500; line-height: 1.4; }
+  .exp-company { font-size: 12px; color: #0071e3; margin-top: 3px; font-weight: 400; }
+  .exp-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d1d1f;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .exp-points li {
+    font-size: 13px;
+    color: #515154;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .exp-points li::before { content: '–'; position: absolute; left: 0; color: #c7c7cc; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .skill-card {
+    background: #f5f5f7;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .skill-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stag {
+    font-size: 11px;
+    font-weight: 400;
+    color: #515154;
+    background: rgba(0,0,0,0.05);
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+
+  /* PROJECTS */
+  .proj-list { display: flex; flex-direction: column; gap: 12px; }
+  .proj-card {
+    border: 1px solid #e8e8ed;
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .proj-card:hover { border-color: #c7c7cc; background: #fafafa; }
+  .proj-tag-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0071e3;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .proj-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1d1d1f;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .proj-desc { font-size: 13px; color: #6e6e73; line-height: 1.5; margin-bottom: 10px; }
+  .proj-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pchip {
+    font-size: 11px;
+    color: #515154;
+    background: #f5f5f7;
+    border-radius: 6px;
+    padding: 2px 8px;
+  }
+  .proj-arrow {
+    font-size: 18px;
+    color: #c7c7cc;
+    align-self: center;
+    transition: color 0.15s;
+  }
+  .proj-card:hover .proj-arrow { color: #6e6e73; }
+  .proj-card.no-link { cursor: default; }
+  .proj-card.no-link .proj-arrow { display: none; }
+
+  /* EDUCATION */
+  .edu-list { display: flex; flex-direction: column; gap: 0; }
+  .edu-card {
+    padding: 18px 0;
+    border-bottom: 1px solid #f5f5f7;
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 24px;
+  }
+  .edu-card:first-child { padding-top: 0; }
+  .edu-period { font-size: 12px; color: #aeaeb2; font-weight: 500; }
+  .edu-degree { font-size: 15px; font-weight: 600; color: #1d1d1f; letter-spacing: -0.02em; margin-bottom: 3px; }
+  .edu-school { font-size: 13px; color: #6e6e73; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 0 16px; gap: 16px; }
+    .page { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid #e8e8ed; padding: 24px 20px; flex-direction: row; flex-wrap: wrap; gap: 20px; }
+    .profile-block { flex: 1 1 100%; }
+    .sidebar-section { flex: 1 1 140px; }
+    .content { padding: 24px 20px; }
+    .exp-card, .edu-card { grid-template-columns: 1fr; gap: 4px; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Jaimin Trapasiya</span>
+  <a href="#" class="nav-link" onclick="switchTab('erfahrung'); return false;" data-de="Erfahrung" data-en="Experience">Erfahrung</a>
+  <a href="#" class="nav-link" onclick="switchTab('faehigkeiten'); return false;" data-de="Fähigkeiten" data-en="Skills">Fähigkeiten</a>
+  <a href="#" class="nav-link" onclick="switchTab('projekte'); return false;" data-de="Projekte" data-en="Projects">Projekte</a>
+  <a href="#" class="nav-link" onclick="switchTab('ausbildung'); return false;" data-de="Ausbildung" data-en="Education">Ausbildung</a>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="profile-block">
+      <div class="profile-initials">JT</div>
+      <div class="profile-name">Jaimin Trapasiya</div>
+      <div class="profile-role" data-de="M.Sc. Mechatronik<br>Universität Duisburg-Essen" data-en="M.Sc. Mechatronics<br>University of Duisburg-Essen">M.Sc. Mechatronik<br>Universität Duisburg-Essen</div>
+      <div class="profile-badge" data-de="Offen für Stellen" data-en="Open to Opportunities">Offen für Stellen</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label" data-de="Kontakt" data-en="Contact">Kontakt</div>
+      <a class="contact-item" href="mailto:jaimin.trapasiya0952@gmail.com">jaimin.trapasiya0952@gmail.com</a>
+      <a class="contact-item" href="tel:+4915906195801">+49 159 06195801</a>
+      <a class="contact-item" href="https://linkedin.com/in/jaimin-trapasiya-564559364" target="_blank">LinkedIn</a>
+      <a class="contact-item" href="https://github.com/HWLs-any" target="_blank">GitHub</a>
+      <span class="contact-item" style="cursor:default;">Mülheim an der Ruhr, DE</span>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label" data-de="Sprachen" data-en="Languages">Sprachen</div>
+      <div class="lang-chips">
+        <div class="lang-row">
+          <span class="lang-name">Deutsch</span>
+          <span class="lang-level" data-de="Verhandlungssicher" data-en="Negotiation Level">Verhandlungssicher</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Englisch</span>
+          <span class="lang-level" data-de="Fließend" data-en="Fluent">Fließend</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">Gujarati</span>
+          <span class="lang-level" data-de="Muttersprache" data-en="Native">Muttersprache</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('erfahrung')" data-de="Erfahrung" data-en="Experience">Erfahrung</button>
+      <button class="tab-btn" onclick="switchTab('faehigkeiten')" data-de="Fähigkeiten" data-en="Skills">Fähigkeiten</button>
+      <button class="tab-btn" onclick="switchTab('projekte')" data-de="Projekte" data-en="Projects">Projekte</button>
+      <button class="tab-btn" onclick="switchTab('ausbildung')" data-de="Ausbildung" data-en="Education">Ausbildung</button>
+    </div>
+
+    <!-- ERFAHRUNG / EXPERIENCE -->
+    <div class="tab-panel active" id="panel-erfahrung">
+      <div class="exp-list">
+
+        <div class="exp-card">
+          <div class="exp-meta">
+            <div class="exp-period">Jul 2021 – Mai 2022</div>
+            <div class="exp-company">Dolphin Laser Machine Pvt. Ltd.</div>
+          </div>
+          <div>
+            <div class="exp-title" data-de="Produktionsingenieur" data-en="Production Engineer">Produktionsingenieur</div>
+            <ul class="exp-points">
+              <li data-de="Planung und Optimierung von Montage- und Fertigungsprozessen für Laserbeschriftungs- und Schneidemaschinen." data-en="Planning and optimization of assembly and production processes for laser marking and cutting machines.">Planung und Optimierung von Montage- und Fertigungsprozessen für Laserbeschriftungs- und Schneidemaschinen.</li>
+              <li data-de="Qualitätsprüfungen, Fehleranalyse (Root Cause Analysis) und Korrekturmaßnahmen zur Reduzierung von Maschinenstillständen." data-en="Quality inspection, Root Cause Analysis, and corrective measures to reduce machine downtime.">Qualitätsprüfungen, Fehleranalyse (Root Cause Analysis) und Korrekturmaßnahmen zur Reduzierung von Maschinenstillständen.</li>
+              <li data-de="Zusammenarbeit mit Design- und Produktionsteams zur Prozessverbesserung und kontinuierlichen Effizienzsteigerung (KVP)." data-en="Collaboration with design and production teams for process improvement and continuous efficiency gains (KVP).">Zusammenarbeit mit Design- und Produktionsteams zur Prozessverbesserung und kontinuierlichen Effizienzsteigerung (KVP).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-meta">
+            <div class="exp-period">Nov 2020 – Jan 2021</div>
+            <div class="exp-company">R R Vibrant Polymers Ltd.</div>
+          </div>
+          <div>
+            <div class="exp-title" data-de="Praktikum – Produktion" data-en="Internship – Production">Praktikum – Produktion</div>
+            <ul class="exp-points">
+              <li data-de="Überwachung von Agglomerations- und Extrusionsprozessen in der Polymerverarbeitung." data-en="Monitoring of agglomeration and extrusion processes in polymer processing.">Überwachung von Agglomerations- und Extrusionsprozessen in der Polymerverarbeitung.</li>
+              <li data-de="Polymer-Compoundierung und Additivzugabe zur Optimierung von Materialeigenschaften." data-en="Polymer compounding and additive dosing to optimize material properties.">Polymer-Compoundierung und Additivzugabe zur Optimierung von Materialeigenschaften.</li>
+              <li data-de="Prozesskontrolle, Produktionsdokumentation und Bestandsmanagement." data-en="Process control, production documentation, and inventory management.">Prozesskontrolle, Produktionsdokumentation und Bestandsmanagement.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-meta">
+            <div class="exp-period">Feb 2020 – Mär 2020</div>
+            <div class="exp-company">King Ford Service Station, Surat</div>
+          </div>
+          <div>
+            <div class="exp-title" data-de="Praktikum – Kfz-Service" data-en="Internship – Automotive Service">Praktikum – Kfz-Service</div>
+            <ul class="exp-points">
+              <li data-de="Unterstützung bei Wartung, Diagnose und Fehleranalyse an Fahrzeugen." data-en="Support in vehicle maintenance, diagnostics, and fault analysis.">Unterstützung bei Wartung, Diagnose und Fehleranalyse an Fahrzeugen.</li>
+              <li data-de="Mitarbeit bei Reparaturmaßnahmen, Teileaustausch und technischen Justierungen." data-en="Participation in repair measures, parts replacement, and technical adjustments.">Mitarbeit bei Reparaturmaßnahmen, Teileaustausch und technischen Justierungen.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FÄHIGKEITEN / SKILLS -->
+    <div class="tab-panel" id="panel-faehigkeiten">
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <h3 data-de="Robotik &amp; Systemtechnik" data-en="Robotics &amp; Systems">Robotik &amp; Systemtechnik</h3>
+          <div class="skill-tags">
+            <span class="stag">ROS 2</span><span class="stag">PCL</span><span class="stag">DBSCAN</span>
+            <span class="stag">Manipulatortechnik</span><span class="stag">Sensorfusion</span>
+            <span class="stag">Regelungstechnik</span><span class="stag">Systemdynamik</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 data-de="Programmierung &amp; ML" data-en="Programming &amp; ML">Programmierung &amp; ML</h3>
+          <div class="skill-tags">
+            <span class="stag">Python</span><span class="stag">NumPy</span><span class="stag">pandas</span>
+            <span class="stag">scikit-learn</span><span class="stag">PyTorch</span>
+            <span class="stag">MATLAB</span><span class="stag">Linux</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 data-de="Hardware &amp; Embedded" data-en="Hardware &amp; Embedded">Hardware &amp; Embedded</h3>
+          <div class="skill-tags">
+            <span class="stag">Arduino</span><span class="stag">KiCad</span>
+            <span class="stag">ToF-Sensoren</span><span class="stag">IR-Sensoren</span>
+            <span class="stag">L298N</span><span class="stag">LiPo-Systeme</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 data-de="CAD &amp; Simulation" data-en="CAD &amp; Simulation">CAD &amp; Simulation</h3>
+          <div class="skill-tags">
+            <span class="stag">AutoCAD</span><span class="stag">PTC Creo</span>
+            <span class="stag">Siemens NX</span><span class="stag">ANSYS</span>
+            <span class="stag">CAE</span><span class="stag">FEM I &amp; II</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 data-de="Methodik" data-en="Methodology">Methodik</h3>
+          <div class="skill-tags">
+            <span class="stag">Root Cause Analysis</span><span class="stag">KVP</span>
+            <span class="stag" data-de="Prozessoptimierung" data-en="Process Optimization">Prozessoptimierung</span>
+            <span class="stag" data-de="Qualitätskontrolle" data-en="Quality Control">Qualitätskontrolle</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3 data-de="Relevante Kurse" data-en="Relevant Courses">Relevante Kurse</h3>
+          <div class="skill-tags">
+            <span class="stag">Robotik-Anwendungen</span><span class="stag">Kinematik</span>
+            <span class="stag">Signalverarbeitung</span><span class="stag">Control Theory</span>
+            <span class="stag">CAE</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROJEKTE / PROJECTS -->
+    <div class="tab-panel" id="panel-projekte">
+      <div class="proj-list">
+
+        <a class="proj-card" href="https://github.com/HWLs-any/lidar-ros2" target="_blank">
+          <div>
+            <div class="proj-tag-label" data-de="Robotik · Wahrnehmung" data-en="Robotics · Perception">Robotik · Wahrnehmung</div>
+            <div class="proj-name">Multi-LiDAR Wahrnehmungspipeline</div>
+            <div class="proj-desc" data-de="Echtzeit Multi-Sensor-LiDAR-Pipeline mit Punktwolkenverarbeitung (PCL), DBSCAN-Clustering, Objekterkennung, Sensorfusion und RViz-Visualisierung in ROS 2." data-en="Real-time multi-sensor LiDAR pipeline with point cloud processing (PCL), DBSCAN clustering, object detection, sensor fusion, and RViz visualization in ROS 2.">Echtzeit Multi-Sensor-LiDAR-Pipeline mit Punktwolkenverarbeitung (PCL), DBSCAN-Clustering, Objekterkennung, Sensorfusion und RViz-Visualisierung in ROS 2.</div>
+            <div class="proj-chips"><span class="pchip">ROS 2</span><span class="pchip">C++</span><span class="pchip">Python</span><span class="pchip">PCL</span><span class="pchip">DBSCAN</span></div>
+          </div>
+          <div class="proj-arrow">↗</div>
+        </a>
+
+        <div class="proj-card no-link">
+          <div>
+            <div class="proj-tag-label" data-de="Embedded · Navigation" data-en="Embedded · Navigation">Embedded · Navigation</div>
+            <div class="proj-name" data-de="Autonomer Micromouse-Roboter" data-en="Autonomous Micromouse Robot">Autonomer Micromouse-Roboter</div>
+            <div class="proj-desc" data-de="Autonome Labyrinthnavigation mit ToF- und IR-Sensoren. Flood-Fill-Algorithmus für optimale Echtzeit-Pfadfindung. Integration von Arduino Mega, L298N und 3S-LiPo." data-en="Autonomous maze navigation with ToF and IR sensors. Flood-Fill algorithm for optimal real-time pathfinding. Integration of Arduino Mega, L298N, and 3S LiPo.">Autonome Labyrinthnavigation mit ToF- und IR-Sensoren. Flood-Fill-Algorithmus für optimale Echtzeit-Pfadfindung. Integration von Arduino Mega, L298N und 3S-LiPo.</div>
+            <div class="proj-chips"><span class="pchip">Arduino</span><span class="pchip">ToF / IR</span><span class="pchip">Flood-Fill</span><span class="pchip">L298N</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card no-link">
+          <div>
+            <div class="proj-tag-label" data-de="Machine Learning" data-en="Machine Learning">Machine Learning</div>
+            <div class="proj-name" data-de="ML Top-N Empfehlungssystem" data-en="ML Top-N Recommender System">ML Top-N Empfehlungssystem</div>
+            <div class="proj-desc" data-de="Empfehlungssystem mit impliziter Matrixfaktorisierung (ALS) in MATLAB. Vollständige ML-Pipeline mit Bewertung via Recall@20 und NDCG@20." data-en="Recommender system using implicit ALS matrix factorization in MATLAB. Full ML pipeline evaluated with Recall@20 and NDCG@20.">Empfehlungssystem mit impliziter Matrixfaktorisierung (ALS) in MATLAB. Vollständige ML-Pipeline mit Bewertung via Recall@20 und NDCG@20.</div>
+            <div class="proj-chips"><span class="pchip">MATLAB</span><span class="pchip">ALS</span><span class="pchip">Yelp Dataset</span></div>
+          </div>
+        </div>
+
+        <div class="proj-card no-link">
+          <div>
+            <div class="proj-tag-label" data-de="Bachelorarbeit · Mechanik" data-en="Bachelor Thesis · Mechanical">Bachelorarbeit · Mechanik</div>
+            <div class="proj-name" data-de="Energiegewinnung durch Flatterbewegungen" data-en="Wind-Flutter Energy Harvesting">Energiegewinnung durch Flatterbewegungen</div>
+            <div class="proj-desc" data-de="Entwicklung und Test eines Prototyps zur Energiegewinnung aus windinduzierten Schwingungen. Systemdesign, Funktionsnachweis und experimentelle Validierung." data-en="Development and testing of a prototype for energy harvesting from wind-induced vibrations. System design, proof of concept, and experimental validation.">Entwicklung und Test eines Prototyps zur Energiegewinnung aus windinduzierten Schwingungen. Systemdesign, Funktionsnachweis und experimentelle Validierung.</div>
+            <div class="proj-chips"><span class="pchip">Mechanik</span><span class="pchip">Prototyp</span><span class="pchip">Experimentell</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AUSBILDUNG / EDUCATION -->
+    <div class="tab-panel" id="panel-ausbildung">
+      <div class="edu-list">
+
+        <div class="edu-card">
+          <div class="edu-period">Okt 2023 – <span data-de="Aktuell" data-en="Present">Aktuell</span></div>
+          <div>
+            <div class="edu-degree" data-de="M.Sc. Maschinenbau – Mechatronik" data-en="M.Sc. Mechanical Engineering – Mechatronics">M.Sc. Maschinenbau – Mechatronik</div>
+            <div class="edu-school">Universität Duisburg-Essen · Deutschland</div>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-period">Jul 2018 – Mai 2021</div>
+          <div>
+            <div class="edu-degree" data-de="B.E. Maschinenbau" data-en="B.E. Mechanical Engineering">B.E. Maschinenbau</div>
+            <div class="edu-school">Government Engineering College Bhavnagar · Indien</div>
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <div class="edu-period">Okt 2015 – Mai 2018</div>
+          <div>
+            <div class="edu-degree" data-de="Techniker – Maschinenbau" data-en="Diploma in Engineering – Mechanical">Techniker – Maschinenbau</div>
+            <div class="edu-school">Dr. S.&amp;S.S. Ghandhy College of Engineering · Indien</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // TAB SWITCHING
+  const tabIds = { 'erfahrung': 'erfahrung', 'faehigkeiten': 'faehigkeiten', 'projekte': 'projekte', 'ausbildung': 'ausbildung' };
+
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const key = b.getAttribute('data-de');
+      const match = { 'Erfahrung':'erfahrung','Fähigkeiten':'faehigkeiten','Projekte':'projekte','Ausbildung':'ausbildung',
+                      'Experience':'erfahrung','Skills':'faehigkeiten','Projects':'projekte','Education':'ausbildung' };
+      if (match[key] === id || match[b.getAttribute('data-en')] === id) b.classList.add('active');
+    });
+  }
+
+  // LANGUAGE SWITCHING
+  let currentLang = 'de';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`).classList.add('active');
+
+    // Update all elements with data-de / data-en
+    document.querySelectorAll('[data-de][data-en]').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (val) el.innerHTML = val;
+    });
+
+    // Update nav links text
+    document.querySelectorAll('a.nav-link').forEach(a => {
+      const val = a.getAttribute('data-' + lang);
+      if (val) a.textContent = val;
+    });
+
+    // Update tab ids / panel mapping for the current active tab
+    const activeTab = document.querySelector('.tab-btn.active');
+    if (activeTab) activeTab.classList.add('active');
+
+    // Update page title
+    document.title = lang === 'de'
+      ? 'Jaimin Trapasiya — Mechatronik Ingenieur'
+      : 'Jaimin Trapasiya — Mechatronics Engineer';
+
+    // Update exp-period months
+    if (lang === 'en') {
+      document.querySelectorAll('.exp-period, .edu-period').forEach(el => {
+        el.innerHTML = el.innerHTML
+          .replace(/Jan\b/g,'Jan').replace(/Feb\b/g,'Feb').replace(/Mär\b/g,'Mar')
+          .replace(/Apr\b/g,'Apr').replace(/Mai\b/g,'May').replace(/Jun\b/g,'Jun')
+          .replace(/Jul\b/g,'Jul').replace(/Aug\b/g,'Aug').replace(/Sep\b/g,'Sep')
+          .replace(/Okt\b/g,'Oct').replace(/Nov\b/g,'Nov').replace(/Dez\b/g,'Dec');
+      });
+    } else {
+      document.querySelectorAll('.exp-period, .edu-period').forEach(el => {
+        el.innerHTML = el.innerHTML
+          .replace(/\bMar\b/g,'Mär').replace(/\bMay\b/g,'Mai').replace(/\bOct\b/g,'Okt');
+      });
+    }
+  }
+</script>
+
+</body>
+</html>
